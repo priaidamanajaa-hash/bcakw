@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BCA KW - Internet & Mobile Banking</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-container">
+    
+    <!-- HALAMAN LOGIN & REGISTER -->
+    <div id="auth-section" class="card auth-box">
+      <div class="brand" style="justify-content: center; margin-bottom: 15px;">
+        <h2>BCA KW</h2>
+        <span class="badge">m-BCA</span>
+      </div>
+
+      <!-- Tab Switch -->
+      <div class="tab-group">
+        <button id="tab-login" class="tab-btn active" onclick="switchAuth('login')">Login</button>
+        <button id="tab-register" class="tab-btn" onclick="switchAuth('register')">Daftar Rekening</button>
+      </div>
+
+      <!-- Form Login -->
+      <div id="form-login">
+        <input type="text" id="login-user" placeholder="Username" required>
+        <input type="password" id="login-pass" placeholder="Password" required>
+        <button onclick="loginUser()">Masuk ke m-BCA KW</button>
+      </div>
+
+      <!-- Form Register -->
+      <div id="form-register" style="display: none;">
+        <input type="text" id="reg-nama" placeholder="Nama Lengkap (Contoh: Pak Budi)" required>
+        <input type="text" id="reg-user" placeholder="Buat Username (tanpa spasi)" required>
+        <input type="password" id="reg-pass" placeholder="Buat Password" required>
+        <input type="password" id="reg-pin" maxlength="6" inputmode="numeric" placeholder="Buat 6 Digit PIN Transaksi" required>
+        <button onclick="registerUser()">Buka Rekening Baru</button>
+      </div>
+    </div>
+
+    <!-- HALAMAN UTAMA BANK (MUNCUL SETELAH LOGIN) -->
+    <div id="dashboard-section" style="display: none;">
+      <header class="dash-header">
+        <div>
+          <div class="brand">
+            <h2>BCA KW</h2>
+            <span class="badge">m-BCA</span>
+          </div>
+          <p>Halo, <strong id="user-nama">-</strong></p>
+          <small class="rek-info">No. Rek: <strong id="user-rek">-</strong></small>
+        </div>
+        <button class="btn-logout" onclick="logoutUser()">Keluar</button>
+      </header>
+
+      <!-- Kartu Saldo -->
+      <div class="balance-card">
+        <div class="card-top">
+          <span>Saldo Rekening Tahapan</span>
+          <span class="status-dot">● Online</span>
+        </div>
+        <h1 id="saldo-display">Rp 0</h1>
+        <small class="pin-hint">Bonus Saldo Awal Nasabah Baru: Rp 5.000.000</small>
+      </div>
+
+      <!-- Form Transaksi -->
+      <div class="card">
+        <h3>Transaksi Cepat</h3>
+        <select id="jenis-transaksi" onchange="ubahPlaceholder()">
+          <option value="transfer">Transfer Sesama BCA KW (Gratis)</option>
+          <option value="antarbank">Transfer Antar Bank - BI Fast (+Admin Rp 2.500)</option>
+          <option value="tarik">Tarik Tunai Tanpa Kartu (-)</option>
+          <option value="topup">Setor Tunai / Top Up Saldo (+)</option>
+        </select>
+
+        <!-- Pilihan Bank Tujuan (Muncul hanya saat pilih Transfer Antar Bank) -->
+        <select id="bank-tujuan" style="display: none;">
+          <option value="BRI">Bank BRI</option>
+          <option value="Mandiri">Bank Mandiri</option>
+          <option value="BNI">Bank BNI</option>
+          <option value="BSI">Bank BSI</option>
+          <option value="DANA / GoPay">E-Wallet (DANA / GoPay / OVO)</option>
+        </select>
+
+        <input type="text" id="tujuan" placeholder="Masukkan No. Rekening BCA KW Tujuan" required>
+        <input type="number" id="nominal" placeholder="Nominal Transaksi (Rp)" required>
+        <input type="password" id="pin" maxlength="6" inputmode="numeric" placeholder="Masukkan 6 Digit PIN Anda" required>
+        <button onclick="prosesTransaksi()">Kirim Transaksi</button>
+      </div>
+
+      <!-- Riwayat Mutasi -->
+      <div class="card">
+        <div class="mutasi-header">
+          <h3>Mutasi Rekening</h3>
+          <button class="btn-refresh" onclick="muatDataUser()">↻ Refresh</button>
+        </div>
+        <ul id="daftar-mutasi"></ul>
+      </div>
+    </div>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
+
+
